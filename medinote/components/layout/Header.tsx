@@ -9,6 +9,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import LogoutIcon from "@mui/icons-material/Logout";
 import AppIconButton from "@/components/UI/AppIconButton";
 import { DASHBOARD_TEXT } from "@/app/dashboard/constants";
+import { useLogout } from "@/lib/hooks/useAuth";
 
 interface HeaderProps {
   sidebarWidth: number;
@@ -23,9 +24,15 @@ export default function Header({
 }: HeaderProps) {
   const router = useRouter();
 
+  const logoutMutation = useLogout();
+
   const handleLogout = () => {
-    // TODO: clear auth state / token here
-    router.push("/login");
+    logoutMutation.mutate(undefined, {
+      onSettled: () => {
+        router.push("/login");
+        router.refresh();
+      },
+    });
   };
 
   return (
