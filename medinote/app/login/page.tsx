@@ -13,6 +13,7 @@ import { useLogin } from "@/lib/hooks/useAuth";
 import { LOGIN_TEXT } from "./constants";
 import { loginSchema, LoginFormValues } from "./schema";
 import styles from "./page.module.css";
+import AppButton from "@/components/UI/AppButton";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -77,17 +78,15 @@ export default function LoginPage() {
             autoComplete="current-password"
           />
 
-          <Button
+          <AppButton
             type="submit"
-            variant="contained"
             size="large"
             fullWidth
-            disabled={loginMutation.isPending}
+            loading={loginMutation.isPending}
+            loadingText={LOGIN_TEXT.submitting}
           >
-            {loginMutation.isPending
-              ? LOGIN_TEXT.submitting
-              : LOGIN_TEXT.submitButton}
-          </Button>
+            {LOGIN_TEXT.submitButton}
+          </AppButton>
         </Paper>
       </FormProvider>
     </div>
