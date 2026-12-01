@@ -6,7 +6,7 @@ export async function proxy(request: NextRequest) {
   const session = token ? await verifyToken(token) : null;
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/api/notes")) {
+  if (pathname.startsWith("/api/patients")) {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -25,5 +25,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/api/notes/:path*"],
+  matcher: ["/dashboard/:path*", "/login", "/api/patients/:path*"],
 };

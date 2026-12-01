@@ -23,6 +23,7 @@ export default function FormTextField({
         <AppTextField
           {...props}
           {...field}
+          value={field.value ?? ""}
           error={!!fieldState.error}
           helperText={fieldState.error?.message ?? helperText}
         />

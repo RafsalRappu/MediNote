@@ -2,8 +2,7 @@ export const DASHBOARD_TEXT = {
   appName: "MediNote",
   menu: {
     dashboard: "Dashboard",
-    notes: "Notes",
-    settings: "Settings",
+    patients: "Patients",
   },
   header: {
     toggleMenu: "Toggle menu",
@@ -12,9 +11,10 @@ export const DASHBOARD_TEXT = {
   pages: {
     dashboard: {
       title: "Dashboard",
-      cards: ["Total notes", "Today", "Pending"],
+      cards: ["Total patients", "Visits today", "Pending"],
     },
-    notes: { title: "Notes" },
-    settings: { title: "Settings" },
+    patients: {
+      title: "Patient list",
+    },
   },
 } as const;
