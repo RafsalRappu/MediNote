@@ -24,18 +24,18 @@ export default function DashboardLayout({
       <Header
         sidebarWidth={sidebarWidth}
         onMobileToggle={() => setMobileOpen((open) => !open)}
-        onCollapseToggle={() => setCollapsed((c) => !c)}
       />
       <Sidebar
         collapsed={collapsed}
         mobileOpen={mobileOpen}
         onMobileClose={() => setMobileOpen(false)}
+        onCollapseToggle={() => setCollapsed((c) => !c)}
       />
       <Box
         component="main"
         sx={{ flexGrow: 1, minWidth: 0, p: { xs: 2, md: 3 } }}
       >
-        <Toolbar /> {/* spacer so content starts below the fixed header */}
+        <Toolbar />
         {children}
       </Box>
     </Box>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { alpha } from "@mui/material/styles";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -33,23 +34,35 @@ export default function SidebarMenuItem({
           selected={active}
           onClick={onClick}
           sx={{
-            minHeight: 48,
-            borderRadius: 2,
+            minHeight: 44,
+            borderRadius: 2.5,
             justifyContent: collapsed ? "center" : "flex-start",
             px: 2,
+            "&.Mui-selected": {
+              bgcolor: (theme) => alpha(theme.palette.primary.main, 0.1),
+              color: "primary.main",
+              "&:hover": {
+                bgcolor: (theme) => alpha(theme.palette.primary.main, 0.14),
+              },
+            },
           }}
         >
           <ListItemIcon
             sx={{
               minWidth: 0,
-              mr: collapsed ? 0 : 2,
+              mr: collapsed ? 0 : 1.5,
               justifyContent: "center",
-              color: active ? "primary.main" : "inherit",
+              color: active ? "primary.main" : "text.secondary",
             }}
           >
             {icon}
           </ListItemIcon>
-          {!collapsed && <ListItemText primary={label} />}
+          {!collapsed && (
+            <ListItemText
+              primary={label}
+              slotProps={{ primary: { sx: { fontSize: 14, fontWeight: 500 } } }}
+            />
+          )}
         </ListItemButton>
       </Tooltip>
     </ListItem>

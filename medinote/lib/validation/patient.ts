@@ -13,6 +13,8 @@ export const BLOOD_GROUPS = [
   "O-",
 ] as const;
 
+const phoneRegex = /^[0-9+\-\s()]{7,20}$/;
+
 export const patientSchema = yup.object({
   name: yup
     .string()
@@ -37,18 +39,30 @@ export const patientSchema = yup.object({
     .string()
     .trim()
     .required("Phone is required")
-    .matches(/^[0-9+\-\s()]{7,20}$/, "Enter a valid phone number"),
+    .matches(phoneRegex, "Enter a valid phone number"),
   email: yup.string().trim().email("Enter a valid email"),
   bloodGroup: yup
     .string()
     .oneOf(["", ...BLOOD_GROUPS], "Select a valid blood group"),
   address: yup.string().trim().max(300, "Address is too long"),
+  allergies: yup.string().trim().max(500, "Too long"),
+  chronicConditions: yup.string().trim().max(500, "Too long"),
+  currentMedications: yup.string().trim().max(1000, "Too long"),
+  pastSurgeries: yup.string().trim().max(1000, "Too long"),
+  familyHistory: yup.string().trim().max(1000, "Too long"),
+  emergencyContactName: yup.string().trim().max(100, "Name is too long"),
+  emergencyContactPhone: yup
+    .string()
+    .trim()
+    .matches(phoneRegex, {
+      message: "Enter a valid phone number",
+      excludeEmptyString: true,
+    }),
   notes: yup.string().trim().max(2000, "Notes are too long"),
 });
 
 export type PatientFormValues = yup.InferType<typeof patientSchema>;
 
-// Used by the API routes
 export async function parsePatient(body: unknown) {
   try {
     const data = await patientSchema.validate(body, {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Alert from "@mui/material/Alert";
+import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Snackbar from "@mui/material/Snackbar";
@@ -9,6 +10,8 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import EventNoteIcon from "@mui/icons-material/EventNote";
+import PersonIcon from "@mui/icons-material/Person";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import AppButton from "@/components/UI/AppButton";
 import AppIconButton from "@/components/UI/AppIconButton";
@@ -19,12 +22,42 @@ import { useDebounce } from "@/lib/hooks/useDebounce";
 import { useDeletePatient, usePatients } from "@/lib/hooks/usePatients";
 import type { Patient } from "@/lib/api/patients";
 import PatientDialog, { type DialogMode } from "./PatientDialog";
+import VisitDialog from "./VisitDialog";
 import { PATIENTS_TEXT } from "./constants";
 
 const c = PATIENTS_TEXT.columns;
 
+const initials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+
 const COLUMNS: Column<Patient>[] = [
-  { id: "name", header: c.name, render: (p) => p.name },
+  {
+    id: "name",
+    header: c.name,
+    render: (p) => (
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+        <Avatar
+          sx={{
+            width: 32,
+            height: 32,
+            fontSize: 13,
+            bgcolor: "primary.light",
+            color: "#fff",
+          }}
+        >
+          {initials(p.name)}
+        </Avatar>
+        <Typography component="span" sx={{ fontWeight: 500 }}>
+          {p.name}
+        </Typography>
+      </Box>
+    ),
+  },
   { id: "age", header: c.age, render: (p) => p.age },
   { id: "gender", header: c.gender, render: (p) => p.gender },
   { id: "phone", header: c.phone, render: (p) => p.phone },
@@ -56,6 +89,8 @@ export default function PatientsPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogMode, setDialogMode] = useState<DialogMode>("add");
   const [dialogPatient, setDialogPatient] = useState<Patient | null>(null);
+  const [visitOpen, setVisitOpen] = useState(false);
+  const [visitPatient, setVisitPatient] = useState<Patient | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -72,6 +107,11 @@ export default function PatientsPage() {
     setDialogMode(mode);
     setDialogPatient(patient);
     setDialogOpen(true);
+  };
+
+  const openVisit = (patient: Patient) => {
+    setVisitPatient(patient);
+    setVisitOpen(true);
   };
 
   const openDeleteConfirm = () => {
@@ -92,38 +132,75 @@ export default function PatientsPage() {
 
   return (
     <>
-      <Typography variant="h5" sx={{ mb: 2 }}>
-        {PATIENTS_TEXT.title}
-      </Typography>
-
-      <Paper sx={{ p: { xs: 1.5, sm: 2 } }}>
+      <Paper variant="outlined" sx={{ p: { xs: 1.5, sm: 2.5 } }}>
         <Box
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            gap: 1.5,
-            mb: 2,
+            gap: 2,
+            mb: 2.5,
             alignItems: "center",
             justifyContent: "space-between",
           }}
         >
-          <Box sx={{ flex: "1 1 260px", maxWidth: { sm: 360 } }}>
-            <SearchBar
-              value={search}
-              onChange={(value) => {
-                setSearch(value);
-                setSelectedId(null);
-              }}
-              placeholder={PATIENTS_TEXT.searchPlaceholder}
-            />
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 2,
+              alignItems: "center",
+            }}
+          >
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
+              <Box
+                sx={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 2.5,
+                  bgcolor: "action.hover",
+                  color: "text.secondary",
+                  display: "grid",
+                  placeItems: "center",
+                }}
+              >
+                <PersonIcon fontSize="small" />
+              </Box>
+              <Typography
+                component="span"
+                sx={{ fontSize: 24, fontWeight: 700, lineHeight: 1 }}
+              >
+                {patients.length}
+              </Typography>
+              <Typography
+                component="span"
+                sx={{ fontSize: 13, color: "text.secondary" }}
+              >
+                {debouncedSearch
+                  ? PATIENTS_TEXT.count.matching
+                  : PATIENTS_TEXT.count.total}
+              </Typography>
+            </Box>
+
+            <Box sx={{ width: { xs: "100%", sm: 280 } }}>
+              <SearchBar
+                value={search}
+                onChange={(value) => {
+                  setSearch(value);
+                  setSelectedId(null);
+                }}
+                placeholder={PATIENTS_TEXT.searchPlaceholder}
+              />
+            </Box>
           </Box>
 
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
             <AppButton
-              startIcon={<AddIcon />}
-              onClick={() => openDialog("add")}
+              variant="outlined"
+              startIcon={<EventNoteIcon />}
+              disabled={!selectedPatient}
+              onClick={() => selectedPatient && openVisit(selectedPatient)}
             >
-              {PATIENTS_TEXT.buttons.add}
+              {PATIENTS_TEXT.buttons.visit}
             </AppButton>
             <AppButton
               variant="outlined"
@@ -141,6 +218,12 @@ export default function PatientsPage() {
               onClick={openDeleteConfirm}
             >
               {PATIENTS_TEXT.buttons.delete}
+            </AppButton>
+            <AppButton
+              startIcon={<AddIcon />}
+              onClick={() => openDialog("add")}
+            >
+              {PATIENTS_TEXT.buttons.add}
             </AppButton>
           </Box>
         </Box>
@@ -175,10 +258,22 @@ export default function PatientsPage() {
         mode={dialogMode}
         patient={dialogPatient}
         onClose={() => setDialogOpen(false)}
-        onSaved={(message) => {
+        onSaved={(message, saved) => {
           setToast(message);
           setSelectedId(null);
+          if (dialogMode === "add" && saved) openVisit(saved);
         }}
+        onAddVisit={(patient) => {
+          setDialogOpen(false);
+          openVisit(patient);
+        }}
+      />
+
+      <VisitDialog
+        open={visitOpen}
+        patient={visitPatient}
+        onClose={() => setVisitOpen(false)}
+        onSaved={(message) => setToast(message)}
       />
 
       <ConfirmDialog

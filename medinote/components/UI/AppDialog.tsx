@@ -24,7 +24,7 @@ export default function AppDialog({
   onClose,
   children,
   actions,
-  maxWidth = "md",
+  maxWidth = "xl",
 }: AppDialogProps) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));

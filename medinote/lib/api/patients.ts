@@ -10,6 +10,13 @@ export interface Patient {
   email: string;
   bloodGroup: string;
   address: string;
+  allergies: string;
+  chronicConditions: string;
+  currentMedications: string;
+  pastSurgeries: string;
+  familyHistory: string;
+  emergencyContactName: string;
+  emergencyContactPhone: string;
   notes: string;
   createdAt: string;
   updatedAt: string;

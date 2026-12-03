@@ -1,7 +1,10 @@
 export const DASHBOARD_TEXT = {
   appName: "MediNote",
+  clinicName: "MediNote Clinic",
+  clinicSubtitle: "Main branch",
   menu: {
     dashboard: "Dashboard",
+    clinicGroup: "Clinic",
     patients: "Patients",
   },
   header: {

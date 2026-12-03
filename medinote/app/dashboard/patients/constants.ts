@@ -7,11 +7,16 @@ export const PATIENTS_TEXT = {
     add: "Add patient",
     edit: "Edit",
     delete: "Delete",
+    visit: "New visit",
     cancel: "Cancel",
     save: "Save",
     saving: "Saving...",
     close: "Close",
     view: "View details",
+  },
+  count: {
+    total: "total patients",
+    matching: "matching patients",
   },
   columns: {
     name: "Name",
@@ -23,6 +28,13 @@ export const PATIENTS_TEXT = {
     registered: "Registered",
     actions: "View",
   },
+  sections: {
+    personal: "Personal details",
+    history: "Medical history",
+    emergency: "Emergency contact",
+    other: "Additional notes",
+    visits: "Visit history",
+  },
   fields: {
     name: "Full name",
     age: "Age",
@@ -31,7 +43,14 @@ export const PATIENTS_TEXT = {
     email: "Email",
     bloodGroup: "Blood group",
     address: "Address",
-    notes: "Medical notes",
+    allergies: "Allergies",
+    chronicConditions: "Chronic conditions (e.g. diabetes, hypertension)",
+    currentMedications: "Current medications",
+    pastSurgeries: "Past surgeries",
+    familyHistory: "Family history",
+    emergencyContactName: "Contact name",
+    emergencyContactPhone: "Contact phone",
+    notes: "Additional notes",
   },
   dialog: {
     addTitle: "Add patient",
@@ -40,7 +59,8 @@ export const PATIENTS_TEXT = {
   },
   delete: {
     title: "Delete patient",
-    message: (name: string) => `Delete ${name}? This cannot be undone.`,
+    message: (name: string) =>
+      `Delete ${name} and all their visit records? This cannot be undone.`,
     confirm: "Delete",
     deleting: "Deleting...",
   },
@@ -49,4 +69,54 @@ export const PATIENTS_TEXT = {
     updated: "Patient updated.",
     deleted: "Patient deleted.",
   },
+} as const;
+
+export const VISIT_TEXT = {
+  dialogTitle: (name: string) => `New visit - ${name}`,
+  sections: {
+    reason: "Reason for visit",
+    vitals: "Vitals",
+    clinical: "Diagnosis and treatment",
+    billing: "Consultation fee",
+  },
+  fields: {
+    complaint: "Reason for visit / complaint",
+    bpSystolic: "Systolic BP (mmHg)",
+    bpDiastolic: "Diastolic BP (mmHg)",
+    pulse: "Pulse (bpm)",
+    spo2: "Oxygen saturation SpO₂ (%)",
+    temperature: "Temperature (°C)",
+    respiratoryRate: "Respiratory rate (breaths/min)",
+    weight: "Weight (kg)",
+    height: "Height (cm)",
+    diagnosis: "Diagnosis",
+    prescription: "Prescription / treatment",
+    followUpDate: "Follow-up date",
+    paymentMode: "Payment mode",
+  },
+  fee: {
+    loading: "Checking fee status...",
+    firstVisit: (amount: string) =>
+      `First visit. Consultation fee ${amount} is due.`,
+    due: (amount: string) =>
+      `Consultation fee ${amount} is due. The earlier fee has expired.`,
+    free: (date: string) =>
+      `Free revisit. The last consultation fee is valid until ${date}.`,
+  },
+  history: {
+    empty: "No visits recorded yet.",
+    new: "New patient",
+    revisit: "Revisit",
+    freeRevisit: "Free revisit",
+    bp: "Blood pressure",
+    fee: "Fee",
+    reason: "Reason for visit",
+  },
+  buttons: {
+    add: "Add visit",
+    save: "Save visit",
+    saving: "Saving...",
+    cancel: "Cancel",
+  },
+  toast: { saved: "Visit recorded." },
 } as const;

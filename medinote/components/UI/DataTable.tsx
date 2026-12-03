@@ -64,7 +64,7 @@ export default function DataTable<T>({
   return (
     <>
       <TableContainer sx={{ overflowX: "auto" }}>
-        <Table size="small" sx={{ minWidth: 480 }}>
+        <Table sx={{ minWidth: 480 }}>
           <TableHead>
             <TableRow>
               <TableCell padding="checkbox" />
